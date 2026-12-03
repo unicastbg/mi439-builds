@@ -4,9 +4,9 @@ Unofficial LineageOS 23.2 for Xiaomi Mi439 variants.
 
 ## Downloads
 
-Use the [23.2 OTA build](https://github.com/unicastbg/mi439-builds/releases/tag/mi439-23.2-20261114). The one-time [migration ZIP remains in the original release](https://github.com/unicastbg/mi439-builds/releases/tag/mi439-23.2-20261005-test):
+Use the [23.2 OTA build](https://github.com/unicastbg/mi439-builds/releases/tag/mi439-23.2-20261203). The one-time [migration ZIP remains in the original release](https://github.com/unicastbg/mi439-builds/releases/tag/mi439-23.2-20261005-test):
 
-- Normal ROM: `lineage-23.2-20261114-UNOFFICIAL-Mi439.zip`.
+- Normal ROM: `lineage-23.2-20261203-UNOFFICIAL-Mi439.zip`.
 - Standalone recovery: `recovery.img` in the linked 23.2 release.
 - Migration ZIP: filename containing `migration`, only for the first transition from official LineageOS 23.2.
 - Verify each download using its matching `.sha256` file. GitHub's Source code archives are not ROM packages.
@@ -39,7 +39,7 @@ Back up important data first. These migration steps are for an existing official
 4. Select **Apply update > Apply from ADB** again, then install the normal ROM listed above:
 
    ```sh
-   adb sideload lineage-23.2-20261114-UNOFFICIAL-Mi439.zip
+   adb sideload lineage-23.2-20261203-UNOFFICIAL-Mi439.zip
    ```
 
 5. Wait for final install status 0, then select **Reboot system now** in recovery. The normal ROM installs community recovery for future OTA updates.
@@ -49,7 +49,7 @@ Back up important data first. These migration steps are for an existing official
 Do **not** repeat migration. Use the built-in Updater for OTA releases. For a manual update, boot recovery with `adb reboot recovery`, select **Apply update > Apply from ADB**, then run:
 
 ```sh
-adb sideload lineage-23.2-20261114-UNOFFICIAL-Mi439.zip
+adb sideload lineage-23.2-20261203-UNOFFICIAL-Mi439.zip
 ```
 
 Wait for status 0 and select **Reboot system now**.
@@ -62,6 +62,6 @@ After the one-time migration and corrected recovery transition, future community
 
 ## Kernel Source
 
-[Exact kernel source revision](https://github.com/LineageOS/android_kernel_xiaomi_msm8937/tree/704f6f08135c39728fcbe6f94b3956d911bb1801), branch `lineage-23.2`. The ROM's saved build manifest pins this commit; no local kernel-source modifications were used.
+[Base kernel source revision](https://github.com/LineageOS/android_kernel_xiaomi_msm8937/tree/704f6f08135c39728fcbe6f94b3956d911bb1801), branch `lineage-23.2`. The December release includes the memory-cgroup fix. Its source archive includes the applied patches and the pinned build manifest.
 
 ROM ZIPs are release assets, not committed to Git. Signing keys remain private.
